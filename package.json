@@ -1,0 +1,37 @@
+{
+  "name": "expense-manager",
+  "version": "1.0.0",
+  "description": "Expense Manager",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "mern",
+    "expense-manager",
+    "nodejs",
+    "express",
+    "mongodb"
+  ],
+  "author": "Prince Singh ",
+  "license": "ISC",
+  "dependencies": {
+    "@dotenvx/dotenvx": "^1.54.1",
+    "bcryptjs": "^3.0.3",
+    "colors": "^1.4.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^4.22.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.1.0",
+    "mongoose": "^8.23.0",
+    "morgan": "^1.10.1",
+    "multer": "^2.1.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
