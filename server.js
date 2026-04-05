@@ -10,11 +10,26 @@ const dashboardRoutes = require("./routes/dashboardRoutes");
 
 const app = express();
 
+// Allowed frontend origins
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://spend-smart-tawny-xi.vercel.app",
+];
+
 // Middleware
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
-    methods: ["GET", "POST", "PUT", "DELETE"],
+    origin: function (origin, callback) {
+      // allow requests with no origin like Postman/mobile apps
+      if (!origin) return callback(null, true);
+
+      if (allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      } else {
+        return callback(new Error(`CORS not allowed for origin: ${origin}`));
+      }
+    },
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true,
   }),
@@ -38,6 +53,17 @@ app.use("/api/v1/dashboard", dashboardRoutes);
 // Test route
 app.get("/", (req, res) => {
   res.send("Expense Manager API running...");
+});
+
+// Optional: CORS error handler
+app.use((err, req, res, next) => {
+  if (err.message && err.message.startsWith("CORS")) {
+    return res.status(403).json({
+      success: false,
+      message: err.message,
+    });
+  }
+  next(err);
 });
 
 // Server
