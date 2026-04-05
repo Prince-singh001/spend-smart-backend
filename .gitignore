@@ -1,0 +1,23 @@
+.env
+node_moduls
+dist
+build
+coverage
+.DS_Store
+*.log
+*.lock
+.idea
+.vscode
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.bak
+*.tmp
+*.zip
+*.tar.gz
+*.tgz
+
+# Ignore all files in the public directory except for index.html
+/public/*
+!/public/index.html
+income_details.xlsx
